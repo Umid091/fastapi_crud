@@ -34,6 +34,8 @@ def update_book(book_id: int, data: schemas.BookUpdate, db:Session = Depends(get
         raise HTTPException(status_code=404, detail="Book not found")
     return book
 
+
+
 @router.delete("/delete_book/{book_id}",response_model=schemas.BookOut)
 def delete_book(book_id: int, db:Session = Depends(get_db)):
     book = crud.delete_book(db, book_id)
